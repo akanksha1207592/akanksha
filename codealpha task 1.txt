@@ -1,0 +1,79 @@
+import random
+
+def hangman():
+    # Predefined list of words
+    words = ["python", "apple", "hangman", "chair", "mobile"]
+    
+    # Choose a random word
+    secret_word = random.choice(words)
+    guessed_letters = []
+    attempts_left = 6
+
+    print("🎮 Welcome to Hangman!")
+    print("_ " * len(secret_word))
+
+    while attempts_left > 0:
+        guess = input("\nEnter a letter: ").lower()
+
+        # Validate single letter
+        if len(guess) != 1 or not guess.isalpha():
+            print("Please enter a single alphabet letter.")
+            continue
+
+        # Already guessed check
+        if guess in guessed_letters:
+            print("You already guessed that letter!")
+            continue
+
+        guessed_letters.append(guess)
+
+        # Check letter in word
+        if guess in secret_word:
+            print("✔ Good guess!")
+        else:
+            attempts_left -= 1
+            print(f"❌ Wrong guess! Attempts left: {attempts_left}")
+
+        # Display current progress
+        display_word = ""
+        for char in secret_word:
+            if char in guessed_letters:
+                display_word += char + " "
+            else:
+                display_word += "_ "
+        print("\nWord:", display_word)
+
+        # Check win condition
+        if "_" not in display_word:
+            print("\n🎉 Congratulations! You guessed the word!")
+            break
+
+    else:
+        print("\n💀 Game Over!")
+        print("The word was:", secret_word)
+
+# Run the game
+hangman()
+output:
+🎮 Welcome to Hangman!
+_ _ _ _ _
+
+Enter a letter: a
+✔ Good guess!
+
+Word: a _ _ _ _ 
+
+Enter a letter: p
+✔ Good guess!
+
+Word: a p p _ _ 
+
+Enter a letter: l
+✔ Good guess!
+
+Word: a p p l _ 
+
+Enter a letter: e
+✔ Good guess!
+
+Word: a p p l e 

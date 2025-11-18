@@ -1,0 +1,81 @@
+# Hardcoded stock prices
+stock_prices = {
+    "AAPL": 180,
+    "TSLA": 250,
+    "GOOGL": 140,
+    "MSFT": 310,
+    "AMZN": 125
+}
+
+portfolio = {}
+total_value = 0
+
+print("📈 Stock Portfolio Tracker")
+print("Available Stocks & Prices:", stock_prices)
+
+while True:
+    stock = input("\nEnter stock symbol (or 'done' to finish): ").upper()
+    if stock == "DONE":
+        break
+
+    if stock not in stock_prices:
+        print("Invalid stock symbol! Try again.")
+        continue
+
+    qty = int(input(f"Enter quantity of {stock}: "))
+
+    portfolio[stock] = portfolio.get(stock, 0) + qty
+
+# Calculate total investment
+print("\nCalculating total investment...\n")
+
+for stock, qty in portfolio.items():
+    price = stock_prices[stock]
+    value = price * qty
+    total_value += value
+    print(f"{stock}: Qty={qty}, Price={price}, Value={value}")
+
+print("\n--------------------------------")
+print(f"💰 Total Portfolio Value = ${total_value}")
+print("--------------------------------")
+
+# Optional save to file
+save = input("\nDo you want to save the result to a .txt file? (yes/no): ").lower()
+if save == "yes":
+    with open("portfolio.txt", "w") as file:
+        file.write("Stock Portfolio Summary\n")
+        file.write("-----------------------\n")
+        for stock, qty in portfolio.items():
+            price = stock_prices[stock]
+            value = price * qty
+            file.write(f"{stock}: Qty={qty}, Price={price}, Value={value}\n")
+        file.write(f"\nTotal Portfolio Value = ${total_value}\n")
+    print("✔ Portfolio saved to portfolio.txt")
+else:
+    print("❌ File not saved.")
+OUTPUT:
+📈 Stock Portfolio Tracker
+Available Stocks & Prices: {'AAPL': 180, 'TSLA': 250, 'GOOGL': 140, 'MSFT': 310, 'AMZN': 125}
+
+Enter stock symbol (or 'done' to finish): AAPL
+Enter quantity of AAPL: 5
+
+Enter stock symbol (or 'done' to finish): TSLA
+Enter quantity of TSLA: 2
+
+Enter stock symbol (or 'done' to finish): MSFT
+Enter quantity of MSFT: 3
+
+Enter stock symbol (or 'done' to finish): done
+
+Calculating total investment...
+
+AAPL: Qty=5, Price=180, Value=900
+TSLA: Qty=2, Price=250, Value=500
+MSFT: Qty=3, Price=310, Value=930
+
+--------------------------------
+💰 Total Portfolio Value = $2330
+--------------------------------
+
+Do you want to save the result to a .txt file? (yes/no): yes
